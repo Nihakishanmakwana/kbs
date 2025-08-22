@@ -1,0 +1,96 @@
+<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Layout.Master" CodeBehind="ManageArticle.aspx.vb" Inherits="KnowledgeBase.ManageArticle" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+     <style>
+        .shadowBox {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        
+            border-radius: 10px;
+            background-color: #fff;
+        }
+        footer#footer {
+    margin-top: auto;
+
+
+}
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+    </style>
+</asp:Content>
+<%--    show article title, article description category, author Name, path--%>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+        <main id="main">
+     <div class="breadcrumbs">
+            <div class="page-header d-flex align-items-center" style="background-image: url('assets/img/page-header.jpg');">
+            </div>
+            <nav>
+                <div class="container">
+                    <ol>
+                        <li><a href="#">Settings</a></li>
+                        <li>Manage Articles</li>
+                    </ol>
+                </div>
+            </nav>
+        </div>
+
+          <div class="shadowBox">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12 m-0">
+             <div class="table-responsive" style="margin:-11px;">
+    <asp:GridView ID="manageArticle" runat="server" CssClass="table table-striped" AutoGenerateColumns="False" 
+        OnRowEditing="manageArticle_RowEditing" OnRowCancelingEdit="manageArticle_RowCancelingEdit" OnRowDeleting="manageArticle_RowDeleting" OnRowUpdating="manageArticle_RowUpdating1" DataKeyNames="ArticleID" AllowPaging="True" PageSize="10"
+        OnPageIndexChanging="manageArticle_PageIndexChanging">
+        <Columns>
+            <asp:BoundField DataField="ArticleID" HeaderText="Article ID" ReadOnly="True" />
+            <asp:BoundField DataField="Title" HeaderText="Title" />
+            <asp:BoundField DataField="AuthorID" HeaderText="Author ID" />
+                 <asp:TemplateField HeaderText="Path">
+                                <ItemTemplate>
+                                    <%# Eval("Path") %>
+                                </ItemTemplate>
+                                <EditItemTemplate>
+                                    <asp:TextBox ID="txtPath" runat="server" Text='<%# Bind("Path") %>'></asp:TextBox>
+                                </EditItemTemplate>
+                            </asp:TemplateField>
+                     <asp:TemplateField HeaderText="Category Name">
+                                <ItemTemplate>
+                                    <%# Eval("Name") %>
+                                </ItemTemplate>
+                                <EditItemTemplate>
+                                    <asp:TextBox ID="txtCategoryName" runat="server" Text='<%# Bind("Name") %>'></asp:TextBox>
+                                </EditItemTemplate>
+                            </asp:TemplateField>
+           
+           
+<%--             <asp:BoundField DataField="CategoryID" HeaderText="Category ID" />--%>
+            <asp:BoundField DataField="Description" HeaderText="Description" />
+            <asp:CommandField ButtonType="Link" ShowEditButton="True" ShowDeleteButton="True" ItemStyle-Width="25%" />
+        </Columns>
+    </asp:GridView>
+    <%-- <asp:DataPager ID="DataPager1" runat="server" PagedControlID="manageArticle">
+      <%--<Fields>
+       <asp:NextPreviousPagerField ButtonType="Link" ShowFirstPageButton="True" ShowNextPageButton="False"
+            ShowPreviousPageButton="True" FirstPageText="<<" LastPageText=">>" NextPageText=">"
+            PreviousPageText="<" RenderDisabledButtonsAsLabels="false" />
+        <asp:NumericPagerField />
+        <asp:NextPreviousPagerField ButtonType="Link" ShowLastPageButton="True" ShowNextPageButton="True"
+            ShowPreviousPageButton="False" RenderDisabledButtonsAsLabels="false" NextPageText=">"
+            LastPageText=">>" />
+    </Fields>>
+</asp:DataPager>--%>
+</div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+</asp:Content>
